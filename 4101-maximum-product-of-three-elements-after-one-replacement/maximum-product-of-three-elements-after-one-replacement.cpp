@@ -1,22 +1,19 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
+        int max1=0,max2=0;
         for(int i=0;i<nums.size();i++){
             nums[i]=abs(nums[i]);
-        }
-        sort(nums.begin(),nums.end(),greater<int>());
-        long long maxpro=1;
-        int count=0;
-        for(int i=0;i<nums.size();i++){
-            if(nums[i]!=0){
-                maxpro*=nums[i];
-                count++;
+            if(nums[i]>max1){
+                int temp=max1;
+                max1=nums[i];
+                max2=temp;
             }
-            if((i>=nums.size()-1) && (count<=1)){
-                maxpro*=nums[i];
-            } 
-            if(count==2) break;
+            else if(nums[i]>max2)
+            max2=nums[i];
         }
+        long long maxpro=max1;
+        maxpro*=max2;
         maxpro*=1e5;
         return maxpro;
     }
